@@ -25,6 +25,7 @@ import requests
 from hoopsAdvancedBoxScore import (FACTORS, ballRating, buildGraphic, factorWinner, formatFactor,
                                    fourFactors, gameInfo, latestGame, loadBenchmarks)
 from lib.retroCommon import saveScreen, setMenuBlue
+from statsIndex import publishBoxScore
 
 ####
 # CONSTANTS
@@ -143,6 +144,8 @@ def techstersAdvancedBoxScore(fig_path=FIG_PATH):
                        techName='TECHSTERS')
     path = saveScreen(img, fig_path)
     print(f"Wrote {path}")
+    # The graphic is always the Techsters' latest game, so it also goes up on stats.gtpdd.dog
+    publishBoxScore(path, 'techsters')
 
     # One-line summary for posting alongside the graphic
     result = 'win' if tech['points'] > oppo['points'] else 'loss'

@@ -34,6 +34,7 @@ from lib.fbCommon import LOGO_DIR
 from lib.retroCommon import (BACKDROP, DIALOG_H, DIALOG_Y, FIELD_TOP, H, PANEL_W, PANEL_X, W,
                              distinctColor, drawCrowd, drawDialog, drawScoreboard, drawTable,
                              hexColors, newScreen, pixelLogo, rect, saveScreen)
+from statsIndex import publishBoxScore
 
 # Pull the CFBD API key, which also works for CollegeBasketballData, from .env
 load_dotenv()
@@ -446,6 +447,8 @@ def hoopsAdvancedBoxScore(fig_path=FIG_PATH):
     img = buildGraphic(teams, order, neutral, when, status, factors, won, bench)
     path = saveScreen(img, fig_path)
     print(f"Wrote {path}")
+    # The graphic is always Tech's latest game, so it also goes up on stats.gtpdd.dog
+    publishBoxScore(path, 'hoops')
 
     # One-line summary for posting alongside the graphic
     result = 'win' if tech['points'] > oppo['points'] else 'loss'

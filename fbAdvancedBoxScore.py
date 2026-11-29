@@ -38,6 +38,7 @@ from lib.retroCommon import (BLACK, DIALOG_H, DIALOG_Y, FIELD_TOP, H, PANEL_W, P
                              centerText, dialogFrame, distinctColor, drawCrowd, drawDialog,
                              drawScoreboard, drawShareBar, drawTable, hexColors, newScreen,
                              pixelLogo, rect, saveScreen)
+from statsIndex import publishBoxScore
 
 # Pull the CFBD API key and other settings from .env
 load_dotenv()
@@ -482,6 +483,9 @@ def fbAdvancedBoxScore(team=TEAM, year=None, week=None, opponent=None, gameId=No
                        bench)
     path = saveScreen(img, fig_path)
     print(f"Wrote {path}")
+    # Tech's latest game also goes up on stats.gtpdd.dog; a game picked by year, week, opponent or id doesn't
+    if team == TEAM and not any((year, week, opponent, gameId)):
+        publishBoxScore(path, 'football')
 
     # One-line summary for posting alongside the graphic
     status = (f"Advanced box score from Tech's game {where} {oppo_name}. Based on how "

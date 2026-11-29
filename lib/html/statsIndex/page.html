@@ -81,6 +81,11 @@ $filters
 $cards
 </div>
 </main>
+<!-- Full-size view for the box score cards; statsIndex.js opens it, Esc, the button or a click outside closes it -->
+<dialog class='zoom' id='zoom' aria-label='Advanced box score'>
+  <button type='button' class='zoom-close' aria-label='Close'>&times;</button>
+  <img class='zoom-img' alt=''>
+</dialog>
 <script src='$jsSrc'></script>
 </body>
 </html>

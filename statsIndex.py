@@ -2,6 +2,7 @@
 """
 The stats.gtpdd.dog landing page: a chalkboard of stats math with one card per stat
 page taped to it, each showing that page's latest image and linking through to it.
+The latest advanced box scores get cards too, which open full size instead of linking.
 
 Cards are read from each page's own og:/twitter: tags, so they follow whatever run
 the page was last built from. The stat scripts rebuild this page after each run.
@@ -28,6 +29,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from lib.common import screenshotPage
 from lib.fbCommon import previewMetaTags
+from lib.retroCommon import saveWideCard
 
 
 ####
@@ -83,28 +85,46 @@ FONT_UNICODES = ([*range(0x20, 0x7F), *range(0xA0, 0x100), 0x2013, 0x2014, 0x201
                   0x201C, 0x201D, 0x2022, 0x2026, *range(0x2190, 0x2194), 0x2212, 0x221A,
                   0x2248, 0x2264, 0x2265])
 
+# The latest advanced box score graphic per sport, published by its script beside that sport's pages,
+# with a wide crop for its card (scoreboard over the summary, the factor table cut out)
+BOX_SCORE_FILENAME = 'advancedBoxScore.png'
+BOX_SCORE_CARD_FILENAME = 'advancedBoxScoreCard.png'
+
 # Sports selected when the page loads; drop one in its offseason to hide its cards by default
-DEFAULT_SECTIONS = ['Football', 'Basketball']
+DEFAULT_SECTIONS = ['Football', 'M Basketball', 'W Basketball']
 
 # One card per page, in display order. 'source' is the local page its tags are read from, 'href' the link.
 # Optional: 'title' replaces the page's link-preview title; 'image' (relative to html/stats/) is a
-# picture made just for this card, falling back to the link-preview image when it's missing
+# picture made just for this card, falling back to the link-preview image when it's missing.
+# A 'zoom' card has no page: it opens that image (relative to html/stats/) full size when clicked,
+# showing its 'image' on the card when there is one, else the full image
 CARDS = [
+    {'section': 'Football', 'title': 'Advanced Box Score',
+     'zoom': f'football/{BOX_SCORE_FILENAME}', 'image': f'football/{BOX_SCORE_CARD_FILENAME}',
+     'alt': "Football advanced box score from Tech's latest game"},
     {'section': 'Football', 'source': 'html/stats/football/playchart.html',
      'href': 'football/playchart.html', 'title': 'Playchart',
      'image': 'football/playchart/card.jpg'},
+    {'section': 'Football', 'source': 'html/stats/football/uniforms.html',
+     'href': 'football/uniforms.html', 'title': 'Uniform Select'},
     {'section': 'Football', 'source': 'html/stats/football/recordPredictor.html',
      'href': 'football/recordPredictor.html', 'title': 'Record Predictor',
      'image': 'football/recordPredictor/card.jpg'},
-    {'section': 'Football', 'source': 'html/stats/football/sunBeltPredictor.html',
-     'href': 'football/sunBeltPredictor.html', 'title': 'Sun Belt Predictor',
-     'image': 'football/sunBeltPredictor/card.jpg'},
     {'section': 'Football', 'source': 'html/stats/football/scorigami.html',
      'href': 'football/scorigami.html', 'title': 'Scorigami',
      'image': 'football/scorigami/card.jpg'},
-    {'section': 'Basketball', 'source': 'html/stats/hoops/lineups.html',
+    {'section': 'Football', 'source': 'html/stats/football/sunBeltPredictor.html',
+     'href': 'football/sunBeltPredictor.html', 'title': 'Sun Belt Predictor',
+     'image': 'football/sunBeltPredictor/card.jpg'},
+    {'section': 'M Basketball', 'title': 'Advanced Box Score',
+     'zoom': f'hoops/{BOX_SCORE_FILENAME}', 'image': f'hoops/{BOX_SCORE_CARD_FILENAME}',
+     'alt': "Men's basketball advanced box score from Tech's latest game"},
+    {'section': 'M Basketball', 'source': 'html/stats/hoops/lineups.html',
      'href': 'hoops/lineups.html', 'title': 'Lineup Tracker',
      'image': 'hoops/lineups/card.jpg'},
+    {'section': 'W Basketball', 'title': 'Advanced Box Score',
+     'zoom': f'techsters/{BOX_SCORE_FILENAME}', 'image': f'techsters/{BOX_SCORE_CARD_FILENAME}',
+     'alt': "Lady Techsters advanced box score from their latest game"},
 ]
 
 # <meta name|property="..." content="..."> tags, in either attribute order
@@ -145,12 +165,20 @@ def cardImage(card_image, preview):
     return localLink(preview['image'])
 
 
-def cardHtml(section, title, href, image_src, shown=True):
+def cardFile(card):
+    # The local file a card is built from: its page, or for a zoom card the image itself
+    return card['source'] if 'source' in card else os.path.join(HTML_DIR, card['zoom'])
+
+
+def cardHtml(section, title, href, image_src, zoom=None, shown=True):
     # One clickable card: image on top, section and title below; hidden when its sport isn't selected
+    # A zoom card links to its image, which statsIndex.js opens full size over the board (zoom is its alt text)
     esc = lambda text: html_escape(str(text), quote=True)
     image = (f"<img class='card-img' src='{esc(image_src)}' alt='' loading='lazy'>"
              if image_src else "<div class='card-img card-img-empty'></div>")
-    return (f"<a class='card' href='{esc(href)}' data-section='{esc(section)}'{'' if shown else ' hidden'}>\n"
+    zoomAttr = f" data-zoom='{esc(zoom)}'" if zoom else ''
+    return (f"<a class='card{' card-zoom' if zoom else ''}' href='{esc(href)}'{zoomAttr} "
+            f"data-section='{esc(section)}'{'' if shown else ' hidden'}>\n"
             f"  {image}\n"
             f"  <div class='card-body'>\n"
             f"    <p class='card-section'>{esc(section)}</p>\n"
@@ -251,8 +279,8 @@ def writePreviewImage(card_rows, logo_href, wordmark_href):
     brand = ((f"<img class='brand-logo' src='{esc(fileUri(logo_href))}' alt=''>" if logo_href else "")
              + f"<img class='wordmark' src='{esc(fileUri(wordmark_href))}' alt=''>")
     # Every card, whatever the default filter, since the preview stands for the whole page
-    cards = [cardHtml(section, title, href, fileUri(image) if image else None)
-             for section, title, href, image in card_rows]
+    cards = [cardHtml(section, title, href, fileUri(image) if image else None, zoom)
+             for section, title, href, image, zoom in card_rows]
     with open(PREVIEW_TEMPLATE) as f:
         template = Template(f.read())
     os.makedirs(os.path.dirname(PREVIEW_HTML), exist_ok=True)
@@ -273,13 +301,24 @@ def writePreviewImage(card_rows, logo_href, wordmark_href):
 # MAIN
 ####
 
+def publishBoxScore(fig_path, sectionDir):
+    # Puts an advanced box score graphic and its card crop on the site (sectionDir: 'football', 'hoops' or 'techsters'), then rebuilds the index
+    dest = os.path.join(HTML_DIR, sectionDir, BOX_SCORE_FILENAME)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    shutil.copyfile(fig_path, dest)
+    print(f"Wrote {dest}")
+    card = saveWideCard(fig_path, os.path.join(HTML_DIR, sectionDir, BOX_SCORE_CARD_FILENAME))
+    print(f"Wrote {card}")
+    return writeStatsIndex()
+
+
 def writeStatsIndex():
     # Rebuilds html/stats/index.html from the current state of every stat page
     # A page that hasn't been built yet just gets left off
-    built = [card for card in CARDS if os.path.isfile(card['source'])]
+    built = [card for card in CARDS if os.path.isfile(cardFile(card))]
     for card in CARDS:
         if card not in built:
-            print(f"Skipping {card['source']}: not built yet")
+            print(f"Skipping {cardFile(card)}: not built yet")
 
     # One toggle per sport with a card, in card order; a default naming none of them shows everything
     sections = list(dict.fromkeys(card['section'] for card in built))
@@ -288,9 +327,16 @@ def writeStatsIndex():
     # Cards outside the default selection start hidden, so the page is right before the script runs
     cards, card_rows = [], []
     for card in built:
-        preview = readPreview(card['source'])
-        row = (card['section'], card.get('title') or preview['title'], card['href'],
-               cardImage(card.get('image'), preview))
+        if 'zoom' in card:
+            # A zoom card links to its full image, versioned like the other card images, and shows its crop if made
+            full = cardImage(card['zoom'], None)
+            crop = card.get('image')
+            thumb = cardImage(crop, None) if crop and os.path.isfile(os.path.join(HTML_DIR, crop)) else full
+            row = (card['section'], card['title'], full, thumb, card['alt'])
+        else:
+            preview = readPreview(card['source'])
+            row = (card['section'], card.get('title') or preview['title'], card['href'],
+                   cardImage(card.get('image'), preview), None)
         card_rows.append(row)
         cards.append(cardHtml(*row, shown=card['section'] in selected))
 
