@@ -57,7 +57,7 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 .chalk-yellow { stroke: var(--chalk-yellow); }
 .chalk-pink { stroke: var(--chalk-pink); }
 
-/* Placed in pixels from the top: at desktop widths the masthead (~310px) and card rows (~330, ~700, ~1055)
+/* Placed in pixels from the top: at desktop widths the masthead (~310px) and card rows (~330, ~700, ~1055, ~1420, ~1785)
    always land in the same spots, so the notes keep to the margins, the row gaps and the open board below.
    Phones stack the cards differently and switch to percentages further down. */
 /* Around the masthead; the top-left corner stays clear for the home link */
@@ -76,14 +76,14 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 .n8  { top: 835px;  right: 4%;  transform: rotate(-4deg); font-size: 30px; }
 .n9  { top: 975px;  left: 2%;   transform: rotate(-3deg); font-size: 28px; }
 /* The football play sits in the open spot beside the last card when the cards come out odd */
-.play { top: 1085px; left: 57%; width: 260px; transform: rotate(-3deg); opacity: 0.7; }
+.play { top: 1830px; left: 57%; width: 260px; transform: rotate(-3deg); opacity: 0.7; }
 .n10 { top: 1300px; right: 2%;  transform: rotate(2deg); }
 /* The open board under the last card: the pick-and-roll and the last few notes */
-.n11 { top: 1420px; left: 4%;   transform: rotate(2deg); font-size: 24px; }
-.n12 { top: 1425px; right: 6%;  transform: rotate(-2deg); font-size: 30px; }
-.play2 { top: 1395px; left: 29%; width: 200px; transform: rotate(4deg); opacity: 0.7; }
-.n15 { top: 1525px; left: 5%;   transform: rotate(1deg); font-size: 22px; }
-.n14 { top: 1545px; left: 45%;  transform: rotate(-1deg); font-size: 22px; }
+.n11 { top: 2150px; left: 4%;   transform: rotate(2deg); font-size: 24px; }
+.n12 { top: 2155px; right: 6%;  transform: rotate(-2deg); font-size: 30px; }
+.play2 { top: 2160px; left: 29%; width: 200px; transform: rotate(4deg); opacity: 0.7; }
+.n15 { top: 2255px; left: 5%;   transform: rotate(1deg); font-size: 22px; }
+.n14 { top: 2375px; left: 34%;  transform: rotate(-1deg); font-size: 22px; }
 
 /* --------------------------------------------------------------- masthead */
 .masthead { position: relative; z-index: 1; text-align: center; padding: 28px 16px 8px; }
@@ -125,7 +125,7 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 
 /* ------------------------------------------------------------ taped cards */
 /* The bottom padding leaves open board under the last card for the last notes and the pick-and-roll */
-main { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 36px 32px 240px; }
+main { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 36px 32px 290px; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 52px; }
 @media (max-width: 680px) { .cards { grid-template-columns: 1fr; gap: 48px; } }
 
@@ -167,6 +167,18 @@ main { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; paddin
   letter-spacing: 0.08em; color: var(--ink-muted); }
 .card-title { margin: 0; font-family: var(--chalk-title); font-size: 27px; font-weight: 700; line-height: 26px; }
 
+/* ------------------------------------------------------------ zoomed box score */
+/* The full graphic over a dimmed board, in a white print border, as big as the window allows */
+.zoom { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
+.zoom::backdrop { background: rgba(12, 17, 14, 0.86); }
+.zoom-img { display: block; width: min(90vw, calc(90vh - 24px)); height: auto; border: 8px solid var(--photo);
+  border-radius: 2px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6); image-rendering: pixelated; }
+.zoom-close { position: absolute; top: -16px; right: -16px; width: 40px; height: 40px; border-radius: 50%;
+  border: 2px solid var(--ink); background: var(--photo); color: var(--ink); cursor: pointer;
+  font: 700 26px/1 system-ui, sans-serif; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+.zoom-close:hover { background: var(--chalk-yellow); }
+.zoom-close:focus-visible { outline: 3px solid var(--chalk-yellow); outline-offset: 2px; }
+
 /* ------------------------------------------------------------ phone width */
 @media (max-width: 560px) {
   body::after { border-width: 8px; }
@@ -191,4 +203,6 @@ main { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; paddin
   .n11 { top: 87%;  left: 4%; }
   .n12 { top: 92%;  right: 6%; }
   .play { top: 93%; left: 30%; width: 150px; }
+  /* The close button tucks inside the image's corner, since there's no margin around it on a phone */
+  .zoom-close { top: 6px; right: 6px; }
 }

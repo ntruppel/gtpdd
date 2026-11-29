@@ -427,3 +427,19 @@ def saveScreen(img, fig_path):
     os.makedirs(os.path.dirname(fig_path) or '.', exist_ok=True)
     img.convert('RGB').resize((W * SCALE, H * SCALE), Image.NEAREST).save(fig_path)
     return fig_path
+
+
+def saveWideCard(fig_path, dest, aspect=1200 / 630):
+    # A wide crop of a saved screen: crowd and scoreboard stacked on the dialog boxes, the table cut out
+    img = Image.open(fig_path)
+    scale = img.width // W
+    # The dialog boxes with a little of the field above them, then as much of the top as the shape leaves room for
+    bottom = (DIALOG_Y - 6, H)
+    topEnd = TABLE_Y - 8
+    top = (topEnd - (round(W / aspect) - (bottom[1] - bottom[0])), topEnd)
+    card = Image.new('RGB', (img.width, (top[1] - top[0] + bottom[1] - bottom[0]) * scale))
+    card.paste(img.crop((0, top[0] * scale, img.width, top[1] * scale)), (0, 0))
+    card.paste(img.crop((0, bottom[0] * scale, img.width, bottom[1] * scale)), (0, (top[1] - top[0]) * scale))
+    os.makedirs(os.path.dirname(dest) or '.', exist_ok=True)
+    card.save(dest)
+    return dest

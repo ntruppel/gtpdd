@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>$title</title>
+$headLinks
+<link rel='stylesheet' href='$cssHref'>
+</head>
+<body>
+<main>
+<!-- The title in the game's pixel type -->
+<header class='pagehead'>
+<h1>Uniform Select</h1>
+</header>
+<noscript><p class='sub'>This page draws its uniforms in the browser, so it needs JavaScript on.</p></noscript>
+
+<!-- The game screen: a Tech-blue band with the helmet and record, a paper strip with the games,
+     and a red band with the uniform menu and the player -->
+<section class='screen' id='uf-screen' aria-label='Uniform selector'>
+  <div class='stickers' id='uf-stickers' aria-hidden='true'></div>
+
+  <div class='band blue' id='uf-blue'>
+    <div class='helmet' id='uf-helmet'></div>
+    <!-- The team card: where the game shows ratings, this shows the record in the picked uniform -->
+    <div class='team'>
+      <span class='tag' id='uf-tag'></span>
+      <div class='team-id'>
+        <span class='team-logo' id='uf-logo'></span>
+        <p class='team-name'><b>LOUISIANA TECH</b><span>BULLDOGS</span></p>
+      </div>
+      <div class='stats' id='uf-stats' aria-live='polite'></div>
+      <p class='span' id='uf-span'></p>
+    </div>
+  </div>
+
+  <div class='band paper'>
+    <span class='stamp'>GAME LOG</span>
+    <ol class='log' id='uf-log'></ol>
+  </div>
+
+  <div class='band red' id='uf-red'>
+    <div class='menu'>
+      <span class='menu-tag'>EDIT UNIFORMS</span>
+      <div class='rows' id='uf-rows' role='group' aria-label='Uniform pieces'></div>
+    </div>
+    <div class='player' id='uf-player'></div>
+  </div>
+
+  <!-- Button hints along the bottom, as in the game; Back, Reset and Shuffle also work as buttons -->
+  <div class='hints'>
+    <a class='hint' id='uf-back' href='$statsUrl'><i class='key round'>B</i>Back to gtpdd Stats</a>
+    <span class='hint'><i class='key'>&#9664;&#9654;</i>Change</span>
+    <span class='hint'><i class='key'>&#9650;&#9660;</i>Select</span>
+    <button type='button' class='hint' id='uf-reset'><i class='key round'>R</i>Reset</button>
+    <button type='button' class='hint' id='uf-shuffle'><i class='key round'>S</i>Shuffle</button>
+  </div>
+</section>
+
+<footer><a class='gtpdd' href='$homeUrl'>$footerLogo</a></footer>
+</main>
+<script src='$dataSrc'></script>
+<script src='$jsSrc'></script>
+</body>
+</html>
