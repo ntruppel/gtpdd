@@ -218,7 +218,7 @@ window.GTPDD_RECORD_RUNS = {
         ]
       },
       {
-        "date": "2026-11-20", "label": "Before Game 11", "dateLabel": "November 20, 2026", "record": "8-2",
+        "date": "2026-11-19", "label": "Before Game 11", "dateLabel": "November 20, 2026", "record": "8-2",
         "expectedWins": 9.35, "bowlOdds": 1.0,
         "odds": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.07535, 0.4993, 0.42535, 0.0, 0.0],
         "schedule": [
@@ -237,7 +237,7 @@ window.GTPDD_RECORD_RUNS = {
         ]
       },
       {
-        "date": "2026-11-25", "label": "Before Game 12", "dateLabel": "November 25, 2026", "record": "9-2",
+        "date": "2026-11-26", "label": "Before Game 12", "dateLabel": "November 25, 2026", "record": "9-2",
         "expectedWins": 9.484, "bowlOdds": 1.0,
         "odds": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.516, 0.484, 0.0, 0.0],
         "schedule": [
@@ -253,6 +253,26 @@ window.GTPDD_RECORD_RUNS = {
           {"date": "Nov 14", "opponent": "Southern Miss", "setting": "Home", "odds": 1.0, "source": "final", "logo": "logo/Southern_Miss.png", "pf": 63, "pa": 31},
           {"date": "Nov 22", "opponent": "Arkansas State", "setting": "Home", "odds": 1.0, "source": "final", "logo": "logo/Arkansas_State.png", "pf": 48, "pa": 3},
           {"date": "Nov 28", "opponent": "Georgia Southern", "setting": "Away", "odds": 0.484, "source": "fpi", "logo": "logo/Georgia_Southern.png"}
+        ]
+      },
+      {
+        "date": "2026-12-03", "label": "Before Game 13", "dateLabel": "November 29, 2026", "record": "9-3",
+        "expectedWins": 9.347, "bowlOdds": 1.0,
+        "odds": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.653, 0.347, 0.0, 0.0, 0.0],
+        "schedule": [
+          {"date": "Sep 5", "opponent": "Northwestern State", "setting": "Home", "odds": 1.0, "source": "final", "logo": "logo/Northwestern_State.png", "pf": 80, "pa": 6},
+          {"date": "Sep 12", "opponent": "LSU", "setting": "Away", "odds": 0.0, "source": "final", "logo": "logo/LSU.png", "pf": 14, "pa": 45},
+          {"date": "Sep 19", "opponent": "Baylor", "setting": "Away", "odds": 0.0, "source": "final", "logo": "logo/Baylor.png", "pf": 19, "pa": 36},
+          {"date": "Oct 3", "opponent": "Army", "setting": "Home", "odds": 1.0, "source": "final", "logo": "logo/Army.png", "pf": 31, "pa": 29},
+          {"date": "Oct 10", "opponent": "Louisiana", "setting": "Home", "odds": 1.0, "source": "final", "logo": "logo/Louisiana.png", "pf": 32, "pa": 31},
+          {"date": "Oct 18", "opponent": "UL Monroe", "setting": "Away", "odds": 1.0, "source": "final", "logo": "logo/UL_Monroe.png", "pf": 24, "pa": 0},
+          {"date": "Oct 24", "opponent": "Old Dominion", "setting": "Home", "odds": 1.0, "source": "final", "logo": "logo/Old_Dominion.png", "pf": 26, "pa": 0},
+          {"date": "Oct 31", "opponent": "South Alabama", "setting": "Away", "odds": 1.0, "source": "final", "logo": "logo/South_Alabama.png", "pf": 35, "pa": 20},
+          {"date": "Nov 7", "opponent": "Troy", "setting": "Away", "odds": 1.0, "source": "final", "logo": "logo/Troy.png", "pf": 41, "pa": 17},
+          {"date": "Nov 14", "opponent": "Southern Miss", "setting": "Home", "odds": 1.0, "source": "final", "logo": "logo/Southern_Miss.png", "pf": 63, "pa": 31},
+          {"date": "Nov 22", "opponent": "Arkansas State", "setting": "Home", "odds": 1.0, "source": "final", "logo": "logo/Arkansas_State.png", "pf": 48, "pa": 3},
+          {"date": "Nov 28", "opponent": "Georgia Southern", "setting": "Away", "odds": 0.0, "source": "final", "logo": "logo/Georgia_Southern.png", "pf": 3, "pa": 41},
+          {"date": "Dec 5", "opponent": "Georgia Southern", "setting": "Away", "odds": 0.347, "source": "fpi", "logo": "logo/Georgia_Southern.png"}
         ]
       }
     ]

@@ -390,6 +390,31 @@ window.GTPDD_SUNBELT_RUNS = {
           {"date": "Nov 28", "home": "2247", "away": "309", "homeOdds": 0.388, "week": 13, "source": "fpi", "swing": []},
           {"date": "Nov 28", "home": "2032", "away": "2653", "homeOdds": 0.612, "week": 13, "source": "fpi", "swing": []}
         ]
+      },
+      {
+        "date": "2026-11-29", "label": "Final", "dateLabel": "November 29, 2026", "sims": 20000,
+        "divisions": ["East", "West"],
+        "tiebreaks": {"East": {"share": 0.0, "steps": {}}, "West": {"share": 0.0, "steps": {}}},
+        "matchups": [{"teams": ["290", "2348"], "odds": 1.0}],
+        "flowOrder": {"East": ["324", "2026", "295", "2247", "256", "290", "276"], "West": ["2348", "2653", "6", "2572", "2433", "2032", "309"]},
+        "teams": [
+          {"id": "256", "name": "James Madison", "abbr": "JMU", "division": "East", "record": "6-2", "expectedWins": 6.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": 5.0, "logo": "logo/James_Madison.png", "logoLarge": "logo/large/James_Madison.png", "eliminated": true, "hostEliminated": true, "color": "#cbb677"},
+          {"id": "290", "name": "Georgia Southern", "abbr": "GASO", "division": "East", "record": "7-1", "expectedWins": 7.0, "odds": 1.0, "hostOdds": 1.0, "espnOdds": 1.0, "fpi": 2.5, "logo": "logo/Georgia_Southern.png", "logoLarge": "logo/large/Georgia_Southern.png", "color": "#041e42"},
+          {"id": "2026", "name": "App State", "abbr": "APP", "division": "East", "record": "4-4", "expectedWins": 4.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": -11.5, "logo": "logo/App_State.png", "logoLarge": "logo/large/App_State.png", "eliminated": true, "hostEliminated": true, "color": "#000000"},
+          {"id": "276", "name": "Marshall", "abbr": "MRSH", "division": "East", "record": "4-4", "expectedWins": 4.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": -15.1, "logo": "logo/Marshall.png", "logoLarge": "logo/large/Marshall.png", "eliminated": true, "hostEliminated": true, "color": "#00b140"},
+          {"id": "2247", "name": "Georgia State", "abbr": "GAST", "division": "East", "record": "2-6", "expectedWins": 2.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": -9.1, "logo": "logo/Georgia_State.png", "logoLarge": "logo/large/Georgia_State.png", "eliminated": true, "hostEliminated": true, "color": "#0039a6"},
+          {"id": "324", "name": "Coastal Carolina", "abbr": "CCU", "division": "East", "record": "3-5", "expectedWins": 3.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": -14.7, "logo": "logo/Coastal_Carolina.png", "logoLarge": "logo/large/Coastal_Carolina.png", "eliminated": true, "hostEliminated": true, "color": "#006f71"},
+          {"id": "295", "name": "Old Dominion", "abbr": "ODU", "division": "East", "record": "2-6", "expectedWins": 2.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": -16.0, "logo": "logo/Old_Dominion.png", "logoLarge": "logo/large/Old_Dominion.png", "eliminated": true, "hostEliminated": true, "color": "#a1d2f1"},
+          {"id": "2348", "name": "Louisiana Tech", "abbr": "LT", "division": "West", "record": "7-1", "expectedWins": 7.0, "odds": 1.0, "hostOdds": 0.0, "espnOdds": 1.0, "fpi": -0.1, "logo": "logo/Louisiana_Tech.png", "logoLarge": "logo/large/Louisiana_Tech.png", "color": "#003087"},
+          {"id": "309", "name": "Louisiana-Lafayette", "abbr": "ULL", "division": "West", "record": "6-2", "expectedWins": 6.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": -3.3, "logo": "logo/Louisiana.png", "logoLarge": "logo/large/Louisiana.png", "eliminated": true, "hostEliminated": true, "color": "#ce181e"},
+          {"id": "6", "name": "South Alabama", "abbr": "USA", "division": "West", "record": "5-3", "expectedWins": 5.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": -9.3, "logo": "logo/South_Alabama.png", "logoLarge": "logo/large/South_Alabama.png", "eliminated": true, "hostEliminated": true, "color": "#00205b"},
+          {"id": "2032", "name": "Arkansas State", "abbr": "ARST", "division": "West", "record": "3-5", "expectedWins": 3.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": -12.4, "logo": "logo/Arkansas_State.png", "logoLarge": "logo/large/Arkansas_State.png", "eliminated": true, "hostEliminated": true, "color": "#000000"},
+          {"id": "2572", "name": "Southern Miss", "abbr": "USM", "division": "West", "record": "3-5", "expectedWins": 3.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": -14.8, "logo": "logo/Southern_Miss.png", "logoLarge": "logo/large/Southern_Miss.png", "eliminated": true, "hostEliminated": true, "color": "#ffc72c"},
+          {"id": "2653", "name": "Troy", "abbr": "TROY", "division": "West", "record": "2-6", "expectedWins": 2.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": -15.0, "logo": "logo/Troy.png", "logoLarge": "logo/large/Troy.png", "eliminated": true, "hostEliminated": true, "color": "#b1b1b1"},
+          {"id": "2433", "name": "UL Monroe", "abbr": "ULM", "division": "West", "record": "2-6", "expectedWins": 2.0, "odds": 0.0, "hostOdds": 0.0, "espnOdds": 0.0, "fpi": -23.5, "logo": "logo/UL_Monroe.png", "logoLarge": "logo/large/UL_Monroe.png", "eliminated": true, "hostEliminated": true, "color": "#840029"}
+        ],
+        "games": [
+        ]
       }
     ]
   }
