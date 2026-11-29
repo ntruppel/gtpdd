@@ -1,10 +1,12 @@
-/* Lineup tracker page styles. hoopsLineups.py copies this file to html/stats/hoopsLineups/. */
+/* Lineup tracker page styles. hoopsLineups.py copies this file to html/stats/hoops/lineups/, beside img/wood.jpg. */
 
 :root {
-  --page:           #003087;   /* Tech navy */
+  --page:           #e3c79d;   /* maple, under the wood texture */
+  --navy:           #003087;   /* Tech navy */
+  --court-blue:     #1f5fcf;   /* the painted out-of-bounds border on Tech's floor */
   --surface-1:      #ffffff;   /* card surface */
-  --on-page:        #ffffff;
-  --on-page-muted:  #c3d0ea;
+  --on-page:        #0b2a66;   /* navy text on the wood */
+  --on-page-muted:  #3e4d6e;
   --text-primary:   #0b0b0b;
   --text-secondary: #4b4a47;
   --text-muted:     #6f6d68;
@@ -24,7 +26,9 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--on-page);
+/* Hardwood under everything, with the court's blue border along the top */
+body { margin: 0; border-top: 6px solid var(--court-blue); color: var(--on-page);
+  background: var(--page) url('img/wood.jpg') repeat; background-size: 800px 288px;
   font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 h1, h2 { margin: 0; font-weight: 600; }
 h1 { font-size: 30px; letter-spacing: -0.01em; }
@@ -33,30 +37,80 @@ a { color: inherit; text-underline-offset: 2px; }
 
 /* ----------------------------------------------------------------- page */
 main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 56px; }
-.pagehead { margin-bottom: 18px; text-align: center; }
-.pagehead .eyebrow { margin: 0 0 2px; color: var(--on-page-muted); font-size: 13px;
-  font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
-/* A short red rule under the title */
-.pagehead h1::after { content: ''; display: block; width: 44px; height: 3px;
-  margin: 8px auto 0; border-radius: 2px; background: var(--accent); }
+.pagehead { position: relative; margin: -24px -16px 18px; padding: 22px 16px 0; text-align: center;
+  overflow: hidden; }
+/* Court lines in navy, as painted on the floor, faint enough to read as texture behind the title */
+.pagehead .court { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  fill: none; stroke: rgba(0, 48, 135, 0.22); stroke-width: 2; }
+.pagehead > :not(.court) { position: relative; }
+.pagehead .eyebrow { display: inline-block; margin: 0 0 6px; padding: 2px 12px; border-radius: 3px;
+  background: var(--court-blue); color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; }
+/* The title as a center-court decal: navy letters, a white outline and a Tech-red drop.
+   The drop is a filter on the finished title, since a text-shadow lands on top of the outline in Chrome */
+.pagehead h1 { color: var(--navy); font-size: 36px; font-weight: 800; letter-spacing: 0;
+  -webkit-text-stroke: 7px #fff; paint-order: stroke fill; filter: drop-shadow(3px 3px 0 var(--accent)); }
+/* The back link on the left, the season stepper centered, an empty column balancing them */
+.headbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 8px; }
+.back { justify-self: start; padding: 4px 12px; border-radius: 999px; background: var(--court-blue);
+  color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.back:hover { background: var(--navy); }
+.back:focus-visible { outline: 2px solid var(--on-page); outline-offset: 2px; }
 .sub { color: var(--on-page-muted); font-size: 14px; text-align: center; }
-.pickers { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 10px;
-  margin-top: 14px; }
-.pickers select { font: inherit; font-size: 14px; color: var(--text-primary);
-  background: var(--surface-1); border: 2px solid var(--accent); border-radius: 8px;
-  padding: 5px 10px; cursor: pointer; min-width: 0; max-width: 100%; }
-.pickers select:focus-visible { outline: 2px solid var(--on-page); outline-offset: 2px; }
+/* Season stepper: the season between two arrows, painted court blue like the back link */
+.season-step { display: flex; justify-content: center; align-items: center; gap: 4px; padding: 2px 4px;
+  border-radius: 999px; background: var(--court-blue); color: #fff; }
+.season-step span { min-width: 76px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.season-step button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent;
+  color: #fff; font: 700 24px/1 system-ui, sans-serif; cursor: pointer; }
+.season-step button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+.season-step button:disabled { color: rgba(255, 255, 255, 0.35); cursor: default; }
+.season-step button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
+/* ---------------------------------------------------------- game strip */
+/* A row of opponent tiles between two arrows; the row scrolls sideways and fades at its edges */
+.strip { display: flex; align-items: stretch; gap: 4px; padding: 4px 6px; }
+.strip-track { position: relative; flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto;
+  scroll-behavior: smooth; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
+.strip-track::-webkit-scrollbar { display: none; }
+.strip-arrow { flex: none; width: 32px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--navy); font: 700 30px/1 system-ui, sans-serif; cursor: pointer; }
+.strip-arrow:hover:not(:disabled) { background: var(--track); }
+.strip-arrow:disabled { color: var(--grid); cursor: default; }
+.strip-arrow:focus-visible { outline: 2px solid var(--accent); }
+/* One game: vs/@ on top, the logo, then the score or the tip time */
+.tile { flex: none; width: 84px; display: flex; flex-direction: column; align-items: center;
+  gap: 1px; padding: 3px 4px 2px; border: 2px solid transparent; border-radius: 8px;
+  color: var(--text-primary); text-decoration: none; text-align: center; }
+a.tile:hover { background: var(--track); }
+a.tile:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tile.current { border-color: var(--accent); background: #fbeff0; }
+.tile-at { color: var(--text-muted); font-size: 11px; font-weight: 600; line-height: 1; }
+.tile-logo { height: 32px; width: 100%; display: flex; align-items: center; justify-content: center; }
+.tile-logo img { max-height: 32px; max-width: 56px; object-fit: contain; }
+/* No logo: the opponent's name in small type instead */
+.tile-logo span { font-size: 10px; font-weight: 600; line-height: 1.1; overflow: hidden; max-height: 32px; }
+.tile-sub { font-size: 11px; line-height: 1.2; min-height: 2.4em; font-variant-numeric: tabular-nums;
+  white-space: nowrap; }
+.tile-sub .W { color: var(--plus); font-weight: 700; }
+.tile-sub .L { color: var(--minus); font-weight: 700; }
+/* Games still to come are grayed out and can't be picked */
+.tile.upcoming { color: var(--text-muted); }
+.tile.upcoming .tile-logo { filter: grayscale(1); opacity: 0.45; }
+
+/* White cards, lifted off the floor by a soft warm shadow */
 .card { background: var(--surface-1); color: var(--text-primary); border-radius: 10px;
-  padding: 14px 12px 10px; margin-top: 18px; }
+  padding: 14px 12px 10px; margin-top: 18px;
+  box-shadow: 0 1px 2px rgba(70, 45, 10, 0.18), 0 8px 24px rgba(70, 45, 10, 0.14); }
 .cardhead { display: flex; align-items: baseline; justify-content: space-between;
   flex-wrap: wrap; gap: 4px 12px; margin: 0 4px 8px; }
 .cardhead .hint { margin: 0; color: var(--text-muted); font-size: 13px; }
-.cardhead.team { align-items: center; justify-content: flex-start; }
-.cardhead.team img { height: 32px; width: auto; max-width: 64px; object-fit: contain; }
-.cardhead.team .note { margin-left: auto; color: var(--text-muted); font-size: 13px; }
 .scroller { overflow-x: auto; }
-.scroller svg { min-width: 760px; }
+.scroller svg.lineup { min-width: 760px; }
+/* The lead chart, tabs and lineup charts share one frame, so they scroll sideways together */
+.flowframe { min-width: 760px; }
 svg { display: block; width: 100%; height: auto; }
 
 /* ----------------------------------------------------------- scoreboard */
@@ -88,16 +142,11 @@ svg { display: block; width: 100%; height: auto; }
   .board-logo { height: 48px; }
   .board-name .name { font-size: 15px; }
   .board-score { font-size: 34px; }
+  /* The narrow middle column lets a play wrap to a second line, with room kept for it */
+  .board-mid .detail { min-height: 5.6em; }
+  .board-mid .detail .play { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; }
 }
-
-/* ------------------------------------------------------ game stats */
-.flowstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px; margin: 16px 0 0; }
-.stat { border: 1px solid var(--grid); border-radius: 8px; padding: 8px 10px; }
-.stat .label { color: var(--text-muted); font-size: 12px; text-transform: uppercase;
-  letter-spacing: 0.04em; }
-.stat .value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.stat .value small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
 
 /* ---------------------------------------------------------- SVG chrome */
 .axis-label { fill: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -107,9 +156,51 @@ svg { display: block; width: 100%; height: auto; }
 .flow-line { fill: none; stroke: var(--text-primary); stroke-width: 1.5; }
 .cursor-line { stroke: var(--text-primary); stroke-width: 1.5; pointer-events: none; }
 .cursor-dot { fill: var(--surface-1); stroke: var(--text-primary); stroke-width: 2; pointer-events: none; }
+/* Scoring runs: a labeled band per run, and the stretch of the lead strip it covers while hovered */
+.run-label { font-size: 11px; font-weight: 800; dominant-baseline: central; pointer-events: none;
+  font-variant-numeric: tabular-nums; }
+.run-shade { fill-opacity: 0.3; pointer-events: none; }
 .cursor-label { fill: var(--text-primary); font-size: 12px; font-weight: 700; pointer-events: none; }
 
 /* -------------------------------------------------------- lineup charts */
+/* Team tabs and marker toggles under the lead chart, held to the visible width when the charts scroll sideways */
+.scroller { container-type: inline-size; }
+.lineup-controls { position: sticky; left: 0; width: 100cqw; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px 16px; margin: 16px 0 8px; padding: 0 4px; }
+.lineup-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.lineup-tab { display: flex; align-items: center; gap: 8px; padding: 3px 14px 3px 3px; font: inherit;
+  font-size: 14px; font-weight: 600; color: var(--text-secondary); background: var(--surface-1);
+  border: 1px solid var(--axis); border-radius: 999px; cursor: pointer; }
+/* Logos sit in a white disc, so they show on the team color too */
+.lineup-tab img { height: 28px; width: 28px; padding: 3px; border-radius: 50%; background: #fff;
+  object-fit: contain; filter: grayscale(1); opacity: 0.55; }
+.lineup-tab:hover:not(.on) { border-color: var(--text-muted); color: var(--text-primary); }
+.lineup-tab:hover:not(.on) img { opacity: 0.85; }
+.lineup-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The picked team is filled in its own color */
+.lineup-tab.on { color: #fff; background: var(--team); border-color: var(--team); cursor: default; }
+.lineup-tab.on img { filter: none; opacity: 1; }
+/* Marker toggles: beside the tabs while there's room, wrapping below them on a phone */
+.ev-toggles { flex: 1 1 300px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+/* Switched on: filled in the picked team's color, its icon drawn as the marker looks on the rows */
+.ev-toggle { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; font: inherit;
+  font-size: 13px; font-weight: 600; color: #fff; background: var(--team);
+  border: 1px solid var(--team); border-radius: 999px; cursor: pointer; }
+.ev-toggle svg { width: auto; height: 20px; overflow: visible; flex: none; }
+.ev-toggle .leg-bar { fill: var(--team); }
+.ev-toggle .shot.miss { fill: var(--team); }
+.ev-toggle .shot-num.made { fill: var(--team); }
+.ev-toggle:hover { filter: brightness(1.15); }
+.ev-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Switched off: white and crossed out */
+.ev-toggle[aria-pressed='false'] { color: var(--text-muted); background: var(--surface-1);
+  border-color: var(--axis); font-weight: 400; }
+.ev-toggle[aria-pressed='false']:hover { filter: none; border-color: var(--text-muted); }
+.ev-toggle[aria-pressed='false'] svg { opacity: 0.35; filter: grayscale(1); }
+.ev-toggle[aria-pressed='false'] span { text-decoration: line-through; }
+/* Each switched-off type disappears from both teams' rows; an and-one's +1 goes with the free throws */
+.hide-MADE .ev-MADE, .hide-MISS .ev-MISS, .hide-FT .ev-FT, .hide-FT .andone, .hide-REB .ev-REB,
+.hide-STL .ev-STL, .hide-BLK .ev-BLK, .hide-TO .ev-TO, .hide-PF .ev-PF { display: none; }
 svg.lineup { touch-action: pan-x pan-y; }
 /* Names pinned to the left edge get a white outline, so they read over period and cursor lines */
 .pinned text { stroke: var(--surface-1); stroke-width: 3px; stroke-linejoin: round; paint-order: stroke;
@@ -153,18 +244,6 @@ svg.lineup { touch-action: pan-x pan-y; }
 .foul-num { fill: var(--stat-pf); font-size: 10px; font-weight: 800; dominant-baseline: central;
   stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; paint-order: stroke; pointer-events: none; }
 
-/* ------------------------------------------------------------------ key */
-.legend ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px;
-  padding: 0; margin: 10px 0 8px; font-size: 13px; color: var(--text-secondary); }
-.legend li { display: flex; align-items: center; gap: 6px; }
-.legend li svg { width: auto; height: 22px; overflow: visible; }
-.legend .leg-track { fill: var(--track); }
-.legend .leg-bar { fill: #003087; }
-.legend .shot.miss { fill: #003087; }
-.legend .andone { stroke: #003087; }
-.legend .shot-num.made { fill: #003087; }
-.legend p { margin: 4px 0 0; color: var(--text-muted); font-size: 13px; }
-
 /* ----------------------------------------------------------- plus/minus */
 /* The two teams side by side, stacked when narrow */
 .pmgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; margin: 0 4px; }
@@ -205,13 +284,12 @@ footer .gtpdd img { display: block; width: 160px; height: auto; }
   background: rgba(10,31,68,0.96); color: #fff;
   font-size: 13px; line-height: 1.4; box-shadow: 0 4px 14px rgba(0,20,60,0.35); }
 #hl-tooltip .tip-title { font-weight: 600; }
-#hl-tooltip .tip-row { color: var(--on-page-muted); }
+#hl-tooltip .tip-row { color: #c3d0ea; }
 
 /* ------------------------------------------------------- preview mode */
 /* '?preview': the title, scoreboard and the top of Tech's lineup chart at the card's
    1200x630, for the script's link-preview screenshot */
 .preview main { padding: 16px 24px; }
-.preview .pagehead { margin-bottom: 4px; }
-.preview .pickers, .preview .hint, .preview .flowstats, .preview .lineup + .lineup,
-.preview .cardhead.team .note, .preview .legend, .preview .plusminus, .preview footer, .preview #hl-tooltip { display: none; }
+.preview .pagehead { margin: -16px -24px 4px; padding-bottom: 6px; }
+.preview .headbar, .preview .strip, .preview .hint, .preview .ev-toggles, .preview .plusminus, .preview footer, .preview #hl-tooltip { display: none; }
 .preview .card { margin-top: 12px; }
