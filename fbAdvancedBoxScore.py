@@ -34,7 +34,7 @@ from dotenv import load_dotenv
 
 from lib.fbCommon import (ESPN_LOGO_URL, LOGO_DIR, cfbdApi, currentSeason, getGames,
                           getTeamInfo, localDateTime, resolveEspnId)
-from lib.retroCommon import (BLACK, DIALOG_H, DIALOG_Y, FIELD_TOP, H, PANEL_W, PANEL_X, W, WHITE,
+from lib.retroCommon import (BACKDROP, BLACK, DIALOG_H, DIALOG_Y, FIELD_TOP, H, PANEL_W, PANEL_X, W, WHITE,
                              centerText, dialogFrame, distinctColor, drawCrowd, drawDialog,
                              drawScoreboard, drawShareBar, drawTable, hexColors, newScreen,
                              pixelLogo, rect, saveScreen)
@@ -71,6 +71,11 @@ FACTORS = [
 # How strongly each factor correlates with winning; only used if CFBD has no win expectancy
 FACTOR_WEIGHTS = {'explosiveness': 0.86, 'efficiency': 0.83, 'finishing': 0.75,
                   'field': 0.72, 'turnovers': 0.73}
+
+# Fixes for numbers CFBD has wrong, by CFBD game id, then side ('tech' or 'oppo'), then factor key
+OVERRIDES = {
+    401869954: {'tech': {'finishing': 0.4}},   # 2026 @ Georgia Southern: CFBD has -0.5 pts/opportunity
+}
 
 # Mowed turf, five yards to a band, and its painted lines
 TURF = [(60, 150, 60), (52, 136, 52)]
@@ -205,6 +210,12 @@ def gameFactors(game, team=TEAM, season=None):
     # Treat missing values as zero
     factors = {k: {'tech': float(v[0] or 0), 'oppo': float(v[1] or 0)}
                for k, v in values.items()}
+
+    # Swap in any hand fixes for this game, noting what CFBD had
+    for side, fixes in OVERRIDES.get(int(game.id), {}).items():
+        for key, value in fixes.items():
+            print(f"  Override: {side} {key} {factors[key][side]:g} -> {value:g}")
+            factors[key][side] = float(value)
     return factors, int(points[0] or 0), int(points[1] or 0)
 
 
@@ -421,8 +432,10 @@ def buildGraphic(teams, order, neutral, when, factors, won, share, source, bench
     small = {side: teamLogo(teams[side], 24) for side in teams}
 
     drawScoreboard(img, draw, teams, order, neutral, when, 'FINAL', big)
+    # Each team's factor wins are highlighted in its own color, skipping any that vanish on the backdrop
+    colors = {side: distinctColor(teams[side]['colors'], BACKDROP) for side in teams}
     drawTable(img, draw, ['FIVE', 'FACTORS'], factorRows(factors, bench), order, small,
-              FOOTBALL, ROW_H)
+              FOOTBALL, ROW_H, colors)
 
     # Two dialog boxes: factors Tech won, and its postgame win expectancy
     boxW = (PANEL_W - 8) // 2
