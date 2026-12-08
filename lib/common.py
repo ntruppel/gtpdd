@@ -135,9 +135,31 @@ def findBrowser():
     return None
 
 
-def screenshotPage(page_path, dest, size=(1200, 630), scale=2, query='?preview'):
-    # Screenshots a local page with headless Chrome at size, saved as a JPEG; returns dest or None
+def runChrome(cmd, shot, timeout):
+    # Runs one headless Chrome screenshot; returns the image, or None if Chrome failed or hung without leaving one
+    import signal
     import subprocess
+    from PIL import Image
+    # Its own process group, so a hung Chrome can be killed along with its helper processes
+    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    try:
+        proc.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        if hasattr(os, 'killpg'):
+            os.killpg(proc.pid, signal.SIGKILL)
+        else:
+            proc.kill()
+        proc.wait()
+    # Chrome sometimes writes the shot and then never exits, so a finished file still counts
+    try:
+        with Image.open(shot) as img:
+            return img.convert('RGB')
+    except Exception:
+        return None
+
+
+def screenshotPage(page_path, dest, size=(1200, 630), scale=2, query='?preview', comment=None, timeout=30, tries=2):
+    # Screenshots a local page with headless Chrome at size, saved as a JPEG (with an optional comment); returns dest or None
     import tempfile
     from pathlib import Path
     from PIL import Image
@@ -147,21 +169,24 @@ def screenshotPage(page_path, dest, size=(1200, 630), scale=2, query='?preview')
         return None
     W, H = size
     url = Path(page_path).resolve().as_uri() + query
-    # A throwaway profile, so a Chrome that's already open doesn't get in the way
-    with tempfile.TemporaryDirectory() as profile:
-        shot = os.path.join(profile, 'shot.png')
-        cmd = [browser, '--headless=new', '--disable-gpu', '--hide-scrollbars',
-               '--allow-file-access-from-files', f'--user-data-dir={profile}',
-               f'--window-size={W},{H}', f'--force-device-scale-factor={scale}',
-               f'--screenshot={shot}', url]
-        try:
-            subprocess.run(cmd, check=True, timeout=60, capture_output=True)
-            img = Image.open(shot).convert('RGB')
-        except Exception as e:
-            print(f"Could not screenshot {page_path} ({type(e).__name__}: {e}).")
-            return None
+    img = None
+    # Headless Chrome occasionally hangs, so a failed shot gets another try with a fresh browser
+    for attempt in range(tries):
+        # A throwaway profile, so a Chrome that's already open doesn't get in the way
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+            shot = os.path.join(profile, 'shot.png')
+            cmd = [browser, '--headless=new', '--disable-gpu', '--hide-scrollbars',
+                   '--allow-file-access-from-files', f'--user-data-dir={profile}',
+                   f'--window-size={W},{H}', f'--force-device-scale-factor={scale}',
+                   f'--screenshot={shot}', url]
+            img = runChrome(cmd, shot, timeout)
+        if img is not None:
+            break
+    if img is None:
+        print(f"Could not screenshot {page_path} after {tries} tries.")
+        return None
     # Back down to the requested size from the scaled shot
     img = img.resize(size, Image.LANCZOS)
     os.makedirs(os.path.dirname(dest) or '.', exist_ok=True)
-    img.save(dest, quality=88, optimize=True)
+    img.save(dest, quality=88, optimize=True, **({'comment': comment} if comment else {}))
     return dest
