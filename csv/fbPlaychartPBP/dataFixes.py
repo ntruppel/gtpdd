@@ -518,7 +518,25 @@ def fix2026Wk12ArkansasState(f):
     f.replace('Q1 4:4,3,5,Fumble Recovery (Opponent),70,6','Q1 4:4,3,5,Fumble Recovery (Opponent),70,30')
     f.insertRow(55,'53,Louisiana Tech,Q2 10:12,0,0,Penalty,40,-10,"(10:12) Shotgun #6 M.Calwise Jr. rush left for 13 yards gain (2) to the ASU49 (#4 M.Shahid; #6 A.McGhee), out of bounds PENALTY LAT Illegal Block in Back (#72 H.Christman) 10 yards from LAT40 to LAT30",401869938221,7,3')    
     f.insertRow(62,'59,Louisiana Tech,Q2 7:42,0,0,Penalty,81,10,"(07:47) Shotgun #5 B.Baker pass complete short middle to #47 J.Wilkerson caught at ASU19, for 5 yards to the ASU19 QB hurried by #5 F.Hamilton (#4 M.Shahid; #15 B.Greil) PENALTY ASU Targeting (#5 F.Hamilton) 10 yards from ASU19 to ASU09, 1ST DOWN",401869938247,7,3')
-    f.replace('Q2 0:55,1,10,Pass Incompletion,33,34','Q2 0:55,1,10,Penalty,33,15')
+    f.replace('Q2 0:55,1,10,Pass Incompletion,33,34','Q2 0:55,0,0,Penalty,33,15')
+     
+@gameFix(2026, 13, 'Georgia Southern')
+def fix2026Wk12GeorgiaSouthern(f):    
+     f.replace('Q1 0:55,1,10,Fumble Recovery (Opponent),87,13','Q1 0:55,1,10,Fumble Recovery (Opponent),87,-29')
+     f.replace('Q2 13:17,2,8,Pass Reception,8,8','Q2 13:17,2,8,Passing Touchdown,8,8')
+     f.insertRow(67,'65,Louisiana Tech,Q2 5:28,0,0,Penalty,28,-10,(05:35) #95 T.Bryant kickoff 44 yards to the LT21 #6 M.Calwise Jr. return 7 yards to the LT28 (#95 T.Bryant) PENALTY LT Illegal Block in Back (#28 J.Smith) 10 yards from LT28 to LT18,401869954287,17,0')
+     f.insertRow(95,'91,Georgia Southern,Q3 14:55,0,0,Penalty,70,-10,(15:00) #31 H.Rioux kickoff 57 yards to the GASO08 #23 K.Mikell return 22 yards to the GASO30 (#31 H.Rioux) PENALTY GASO Holding 10 yards from GASO30 to GASO20,401869954395,3,24')
+     f.replace('Q4 2:35,1,10,Fumble Recovery (Opponent),75,3','Q4 2:35,1,10,Fumble Recovery (Opponent),75,-6')
+     f.insertRow(169,'164,Louisiana Tech,Q4 2:35,0,0,Penalty,69,-15,"(02:44) No Huddle-Shotgun #2 T.Kukuk sacked for loss of 3 yards to the GASO28 (#98 U.Iloh), fumble by #2 T.Kukuk recovered by GASO #19 H.Trice at GASO28 #19 H.Trice return 3 yards to the GASO31, End Of Play PENALTY LT Personal Foul (#79 A.Cole) 15 yards from GASO31 to GASO46, 1ST DOWN",401869954709,3,34')
+
+@gameFix(2026, 14, 'Georgia Southern')
+def fix2026Wk14GeorgiaSouthern(f):   
+     f.insertRow(41,'39,Louisiana Tech,Q1 0:30,0,0,Penalty,61,15,"(00:30) Shotgun #20 R.Hurt rush left for 6 yards gain to the GASO39 (#22 C.Calicut) PENALTY GASO Face Mask (#22 C.Calicut) 15 yards from GASO39 to GASO24, 1ST DOWN",401869546252,7,14')
+     f.replace('Q2 12:17,1,10,Fumble,19,2','Q2 12:17,1,10,Rush,19,2')
+     f.insertRow(121,'118,Georgia Southern,Q3 12:15,0,0,Penalty,85,-7,(12:21) #29 L.Matthews punt 44 yards to the GASO15 #19 J.Dallas return 0 yards to the GASO15 (#4 K.Franklin) PENALTY GASO Holding (#29 D.Collier) 7 yards from GASO15 to GASO08,401869546483,24,17')
+     f.replace('Q3 8:32,2,5,Rush,59,5','Q3 8:32,2,5,Rush,55,5')
+     f.replace('Q3 4:2,1,10,Kickoff,50,-65','Q3 4:2,1,10,Kickoff,65,-65')
+     f.replace('Q4 9:44,1,10,Kickoff,0,-65','Q4 9:44,1,10,Kickoff,65,-65')
       ## ---------------------------------------------------------------- run ----
 
 
