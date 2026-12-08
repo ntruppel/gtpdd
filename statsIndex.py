@@ -125,6 +125,9 @@ CARDS = [
     {'section': 'W Basketball', 'title': 'Advanced Box Score',
      'zoom': f'techsters/{BOX_SCORE_FILENAME}', 'image': f'techsters/{BOX_SCORE_CARD_FILENAME}',
      'alt': "Lady Techsters advanced box score from their latest game"},
+    {'section': 'W Basketball', 'source': 'html/stats/techsters/lineups.html',
+     'href': 'techsters/lineups.html', 'title': 'Lineup Tracker',
+     'image': 'techsters/lineups/card.jpg'},
 ]
 
 # <meta name|property="..." content="..."> tags, in either attribute order
